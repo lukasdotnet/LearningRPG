@@ -39,7 +39,7 @@ public class WorldMap(Entity parent, int height, int width) : Entity(parent: par
         Textures.Remove(name);
     }
 
-    public override void OnDraw(SpriteBatch spriteBatch, Rectangle? visibleTileArea = null)
+    public override void OnDraw(GameTime gameTime, SpriteBatch spriteBatch, Rectangle? visibleTileArea = null)
     {
         Rectangle area = visibleTileArea ?? new Rectangle(0, 0, Map.Width, Map.Height);
 
@@ -54,7 +54,7 @@ public class WorldMap(Entity parent, int height, int width) : Entity(parent: par
             {
                 MapTile tile = Map.GetTile(x, y);
 
-                tile.Draw(spriteBatch);
+                tile.Draw(gameTime, spriteBatch);
             }
         }
     }

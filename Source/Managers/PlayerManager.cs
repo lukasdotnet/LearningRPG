@@ -19,11 +19,11 @@ public static class PlayerManager
         }
     }
 
-    public static void Draw(SpriteBatch spriteBatch)
+    public static void Draw(GameTime gameTime, SpriteBatch spriteBatch)
     {
         foreach (Player player in _players)
         {
-            player.Draw(spriteBatch);
+            player.Draw(gameTime, spriteBatch);
         }
     }
 

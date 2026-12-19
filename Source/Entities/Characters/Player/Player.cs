@@ -42,17 +42,17 @@ public class Player(int maxLevel, IPhysicalParent parent, int startingLevel = 1)
         return true;
     }
 
-    public override void OnDraw(SpriteBatch spriteBatch, Rectangle? visibleTileArea = null)
+    public override void OnDraw(GameTime gameTime, SpriteBatch spriteBatch, Rectangle? visibleTileArea = null)
     {
         AnimationTimer++;
 
         Animation idleAnimation = AnimationDictionary["idle"];
 
-        if (AnimationTimer >= idleAnimation.AnimationFrames[(int)idleAnimation.currentFrameIndex].DurationInSeconds)
+        if (AnimationTimer * gameTime.ElapsedGameTime.TotalSeconds >= idleAnimation.AnimationFrames[(int)idleAnimation.currentFrameIndex].DurationInSeconds)
         {
             idleAnimation.currentFrameIndex++;
 
-            if (idleAnimation.currentFrameIndex >= 3) idleAnimation.currentFrameIndex = 0;
+            if (idleAnimation.currentFrameIndex >= idleAnimation.FrameCount) idleAnimation.currentFrameIndex = 0;
 
             AnimationTimer = 0;
         }

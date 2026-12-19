@@ -46,18 +46,13 @@ public class Game1 : Game
         _mapTileTexture = Content.Load<Texture2D>("World/MapTile");
         _playerIdleTexture = Content.Load<Texture2D>("Player/idle");
 
-        AnimationFrame idleFrame1 = new(0, 48, 48, false);
-        AnimationFrame idleFrame2 = new(1, 48, 48, false);
-        AnimationFrame idleFrame3 = new(2, 48, 48, false);
-        AnimationFrame idleFrame4 = new(3, 48, 48, false);
-
-        idleFrame1.SetAnimationDuration(0.5f);
-        idleFrame2.SetAnimationDuration(0.5f);
-        idleFrame3.SetAnimationDuration(0.5f);
-        idleFrame4.SetAnimationDuration(0.5f);
+        AnimationFrame idleFrame1 = new(0, 48, 48, 0.5f, false);
+        AnimationFrame idleFrame2 = new(1, 48, 48, 0.5f, false);
+        AnimationFrame idleFrame3 = new(2, 48, 48, 0.5f, false);
+        AnimationFrame idleFrame4 = new(3, 48, 48, 0.5f, false);
 
         AnimationDrawProperties drawProperties = new(Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
-        Animation playerIdleFull = new(_playerIdleTexture, SpriteSheetFrameOrder.HorizontalFirst, 4, 1, 4, drawProperties, true);
+        Animation playerIdleFull = new(_playerIdleTexture, SpriteSheetFrameOrder.HorizontalFirst, 4, 1, 4, drawProperties);
 
         playerIdleFull.AddAnimationFrame(idleFrame1);
         playerIdleFull.AddAnimationFrame(idleFrame2);
@@ -108,8 +103,8 @@ public class Game1 : Game
         Rectangle visibleTileArea = new(startX, startY, endX - startX, endY - startY);
 
         _spriteBatch.Begin(transformMatrix: _camera.Transform);
-        _worldManager.Draw(_spriteBatch, visibleTileArea);
-        PlayerManager.Draw(_spriteBatch);
+        _worldManager.Draw(gameTime, _spriteBatch, visibleTileArea);
+        PlayerManager.Draw(gameTime, _spriteBatch);
         _spriteBatch.End();
 
         base.Draw(gameTime);

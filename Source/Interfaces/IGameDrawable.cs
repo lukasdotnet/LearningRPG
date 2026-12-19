@@ -5,5 +5,5 @@ namespace LearningRPG.Interfaces;
 
 public interface IGameDrawable
 {
-    public void Draw(SpriteBatch spriteBatch, Rectangle? visibleTileArea = null);
+    public void Draw(GameTime gameTime, SpriteBatch spriteBatch, Rectangle? visibleTileArea = null);
 }

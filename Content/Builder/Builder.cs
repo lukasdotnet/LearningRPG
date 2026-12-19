@@ -68,6 +68,7 @@ public class Builder : ContentBuilder
         //    }
         // );
         
+        content.Include("Player/idle.png");
         content.Include("World/MapTile.png");
 
         return content;

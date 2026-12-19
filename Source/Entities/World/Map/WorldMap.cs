@@ -9,7 +9,7 @@ namespace LearningRPG.Entities.World.Map;
 
 public class WorldMap(Entity parent, int height, int width) : Entity(parent: parent)
 {
-    private Dictionary<string, Texture2D> _textures = [];
+    public Dictionary<string, Texture2D> Textures = [];
     public Grid<MapTile> Map = new(width, height);
     private readonly int _tileHeight = 16;
     private readonly int _tileWidth = 16;
@@ -20,26 +20,26 @@ public class WorldMap(Entity parent, int height, int width) : Entity(parent: par
         {
             for (int j = 0; j < width; j++)
             {
-                Map.SetTile(j, i, new MapTile(_textures["GridTexture"], this, new Vector2(j, i), _tileHeight, _tileWidth));
+                Map.SetTile(j, i, new MapTile(this, new Vector2(j, i), _tileHeight, _tileWidth));
             }
         }
     }
 
     public void RegisterTexture(string name, Texture2D texture)
     {
-        if (_textures.ContainsKey(name)) return;
+        if (Textures.ContainsKey(name)) return;
     
-        _textures.Add(name, texture);
+        Textures.Add(name, texture);
     }
 
     public void UnregisterTexture(string name)
     {
-        if (!_textures.ContainsKey(name)) return;
+        if (!Textures.ContainsKey(name)) return;
     
-        _textures.Remove(name);
+        Textures.Remove(name);
     }
 
-    public void Draw(SpriteBatch spriteBatch, Rectangle? visibleTileArea = null)
+    public override void OnDraw(SpriteBatch spriteBatch, Rectangle? visibleTileArea = null)
     {
         Rectangle area = visibleTileArea ?? new Rectangle(0, 0, Map.Width, Map.Height);
 

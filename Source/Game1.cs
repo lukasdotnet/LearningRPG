@@ -4,8 +4,10 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
 using LearningRPG.Managers;
+using LearningRPG.Entities.Characters.Player;
 
 using LearningRPG.Entities.World;
+using LearningRPG.Components.Animation;
 
 namespace LearningRPG;
 
@@ -14,9 +16,11 @@ public class Game1 : Game
     private GraphicsDeviceManager _graphics;
     private SpriteBatch _spriteBatch;
     private Texture2D _mapTileTexture;
+    private Texture2D _playerIdleTexture;
     private World _world;
     private WorldManager _worldManager;
     private Camera _camera;
+    private Player _player;
 
     public Game1()
     {
@@ -40,9 +44,34 @@ public class Game1 : Game
         
         _spriteBatch = new SpriteBatch(GraphicsDevice);
         _mapTileTexture = Content.Load<Texture2D>("World/MapTile");
+        _playerIdleTexture = Content.Load<Texture2D>("Player/idle");
+
+        AnimationFrame idleFrame1 = new(0, 48, 48, false);
+        AnimationFrame idleFrame2 = new(1, 48, 48, false);
+        AnimationFrame idleFrame3 = new(2, 48, 48, false);
+        AnimationFrame idleFrame4 = new(3, 48, 48, false);
+
+        idleFrame1.SetAnimationDuration(0.5f);
+        idleFrame2.SetAnimationDuration(0.5f);
+        idleFrame3.SetAnimationDuration(0.5f);
+        idleFrame4.SetAnimationDuration(0.5f);
+
+        AnimationDrawProperties drawProperties = new(Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
+        Animation playerIdleFull = new(_playerIdleTexture, SpriteSheetFrameOrder.HorizontalFirst, 4, 1, 4, drawProperties, true);
+
+        playerIdleFull.AddAnimationFrame(idleFrame1);
+        playerIdleFull.AddAnimationFrame(idleFrame2);
+        playerIdleFull.AddAnimationFrame(idleFrame3);
+        playerIdleFull.AddAnimationFrame(idleFrame4);
+
+        playerIdleFull.PopulateFrameMap();
 
         _world.WorldMap.RegisterTexture("GridTexture", _mapTileTexture);
         _world.WorldMap.InitializeMap();
+
+        _player = new(80, _world);
+        PlayerManager.Register(_player);
+        PlayerManager.RegisterAnimation(_player, "idle", playerIdleFull);
     }
 
     protected override void Update(GameTime gameTime)
@@ -53,6 +82,11 @@ public class Game1 : Game
         if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
             Exit();
 #endif  
+
+    InputSystem.Update();
+
+    PlayerManager.Update(gameTime);
+    _camera.Follow(_player.GlobalFrame.Position);
 
         base.Update(gameTime);
     }
@@ -75,6 +109,7 @@ public class Game1 : Game
 
         _spriteBatch.Begin(transformMatrix: _camera.Transform);
         _worldManager.Draw(_spriteBatch, visibleTileArea);
+        PlayerManager.Draw(_spriteBatch);
         _spriteBatch.End();
 
         base.Draw(gameTime);

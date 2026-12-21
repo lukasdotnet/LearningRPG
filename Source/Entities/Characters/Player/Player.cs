@@ -41,16 +41,17 @@ public class Player(int maxLevel, IPhysicalParent parent, int startingLevel = 1)
     }
 
     public override void OnDraw(
-        GameTime gameTime,
         SpriteBatch spriteBatch,
         Rectangle? visibleTileArea = null)
     {
-        Animator.Play("idle");
-        Animator.Draw(gameTime, spriteBatch, GlobalFrame.Position);
+        Animator.Draw(spriteBatch, GlobalFrame.Position);
     }
 
     public override void OnUpdate(GameTime gameTime)
-    {
+    {   
+        Animator.Play("idle");
+        Animator.Update(gameTime);
+
         int teclasPressionadas = 0;
         Vector2 direcao = Vector2.Zero;
 

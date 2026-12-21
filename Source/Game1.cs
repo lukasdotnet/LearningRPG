@@ -78,10 +78,10 @@ public class Game1 : Game
             Exit();
 #endif  
 
-    InputSystem.Update();
+        InputSystem.Update();
 
-    PlayerManager.Update(gameTime);
-    _camera.Follow(_player.GlobalFrame.Position);
+        PlayerManager.Update(gameTime);
+        _camera.Follow(_player.GlobalFrame.Position);
 
         base.Update(gameTime);
     }
@@ -103,7 +103,7 @@ public class Game1 : Game
         Rectangle visibleTileArea = new(startX, startY, endX - startX, endY - startY);
 
         _spriteBatch.Begin(transformMatrix: _camera.Transform);
-        _worldManager.Draw(gameTime, _spriteBatch, visibleTileArea);
+        _worldManager.Draw(_spriteBatch, visibleTileArea);
         PlayerManager.Draw(gameTime, _spriteBatch);
         _spriteBatch.End();
 

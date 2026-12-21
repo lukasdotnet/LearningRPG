@@ -16,7 +16,7 @@ public class Animator
         CurrentAnimation = AnimationDictionary[name];
     }
 
-    public void Draw(GameTime gameTime, SpriteBatch spriteBatch, Vector2 position)
+    public void Update(GameTime gameTime)
     {
         AnimationTimer += gameTime.ElapsedGameTime.TotalSeconds;
 
@@ -34,6 +34,10 @@ public class Animator
             currentFrame = CurrentAnimation.AnimationFrames[CurrentFrameIndex];
         }
 
+    }
+
+    public void Draw(SpriteBatch spriteBatch, Vector2 position)
+    {
         var drawProperties = CurrentAnimation.DrawProperties;
 
         spriteBatch.Draw(

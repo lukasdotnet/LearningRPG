@@ -22,8 +22,8 @@ public class WorldManager : IGameUpdateable, IGameDrawable
         _world.Update(gameTime);
     }
 
-    public void Draw(GameTime gameTime, SpriteBatch spriteBatch, Rectangle? visibleTileArea = null)
+    public void Draw(SpriteBatch spriteBatch, Rectangle? visibleTileArea = null)
     {
-        _world.Draw(gameTime, spriteBatch, visibleTileArea);
+        _world.Draw(spriteBatch, visibleTileArea);
     }
 }

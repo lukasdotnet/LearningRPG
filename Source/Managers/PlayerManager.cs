@@ -23,7 +23,7 @@ public static class PlayerManager
     {
         foreach (Player player in _players)
         {
-            player.Draw(gameTime, spriteBatch);
+            player.Draw(spriteBatch);
         }
     }
 

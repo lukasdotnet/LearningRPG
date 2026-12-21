@@ -21,8 +21,8 @@ public sealed class World : Entity, IGameDrawable, IPhysicalParent
         return s_instance;
     }
 
-    public override void OnDraw(GameTime gameTime, SpriteBatch spriteBatch, Rectangle? visibleTileArea = null)
+    public override void OnDraw(SpriteBatch spriteBatch, Rectangle? visibleTileArea = null)
     {
-        WorldMap.Draw(gameTime, spriteBatch, visibleTileArea);
+        WorldMap.Draw(spriteBatch, visibleTileArea);
     }
 }

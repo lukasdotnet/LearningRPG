@@ -23,15 +23,15 @@ public abstract class Entity(Entity? parent = null) : IGameUpdateable, IGameDraw
     public virtual void OnUpdate(GameTime gameTime) { }
     public virtual void PostUpdate(GameTime gameTime) { }
 
-    public void Draw(GameTime gameTime, SpriteBatch spriteBatch, Rectangle? visibleTileArea = null)
+    public void Draw(SpriteBatch spriteBatch, Rectangle? visibleTileArea = null)
     {
-        if (PreDraw(gameTime, spriteBatch))
-            OnDraw(gameTime, spriteBatch, visibleTileArea);
+        if (PreDraw(spriteBatch))
+            OnDraw(spriteBatch, visibleTileArea);
 
-        PostDraw(gameTime, spriteBatch);
+        PostDraw(spriteBatch);
     }
 
-    public virtual bool PreDraw(GameTime gameTime, SpriteBatch spriteBatch) => true;
-    public virtual void OnDraw(GameTime gameTime, SpriteBatch spriteBatch, Rectangle? visibleTileArea = null) { }
-    public virtual void PostDraw(GameTime gameTime, SpriteBatch spriteBatch) { }
+    public virtual bool PreDraw(SpriteBatch spriteBatch) => true;
+    public virtual void OnDraw(SpriteBatch spriteBatch, Rectangle? visibleTileArea = null) { }
+    public virtual void PostDraw(SpriteBatch spriteBatch) { }
 }

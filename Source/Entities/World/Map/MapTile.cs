@@ -11,7 +11,7 @@ public class MapTile(WorldMap parent, Vector2 index, int height, int width) : En
     private readonly Vector2 _index = index;
     public Vector2 GlobalPosition => new(_index.X * _width, _index.Y * _height);
 
-    public override void OnDraw(GameTime gameTime, SpriteBatch spriteBatch, Rectangle? visibleTileArea = null)
+    public override void OnDraw(SpriteBatch spriteBatch, Rectangle? visibleTileArea = null)
     {
         WorldMap localParent = (WorldMap)Parent;
 

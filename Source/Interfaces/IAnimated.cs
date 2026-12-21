@@ -7,7 +7,5 @@ namespace LearningRPG.Interfaces;
 
 public interface IAnimated
 {
-    public Dictionary<string, Animation> AnimationDictionary { get; }
-
-    public float AnimationTimer { get; }
+    public Animator Animator { get; }
 }

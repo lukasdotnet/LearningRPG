@@ -46,23 +46,23 @@ public class Game1 : Game
         _mapTileTexture = Content.Load<Texture2D>("World/MapTile");
         _playerIdleTexture = Content.Load<Texture2D>("Player/idle");
 
-        AnimationFrame idleFrame1 = new(0, 48, 48, 0.5f, false);
-        AnimationFrame idleFrame2 = new(1, 48, 48, 0.5f, false);
-        AnimationFrame idleFrame3 = new(2, 48, 48, 0.5f, false);
-        AnimationFrame idleFrame4 = new(3, 48, 48, 0.5f, false);
+        _world.WorldMap.RegisterTexture("GridTexture", _mapTileTexture);
+        _world.WorldMap.InitializeMap();
+
+        AnimationFrame idleFrame0 = new(0, 48, 48, 0.5f);
+        AnimationFrame idleFrame1 = new(1, 48, 48, 0.5f);
+        AnimationFrame idleFrame2 = new(2, 48, 48, 0.5f);
+        AnimationFrame idleFrame3 = new(3, 48, 48, 0.5f);
 
         AnimationDrawProperties drawProperties = new(Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
         Animation playerIdleFull = new(_playerIdleTexture, SpriteSheetFrameOrder.HorizontalFirst, 4, 1, 4, drawProperties);
 
+        playerIdleFull.AddAnimationFrame(idleFrame0);
         playerIdleFull.AddAnimationFrame(idleFrame1);
         playerIdleFull.AddAnimationFrame(idleFrame2);
         playerIdleFull.AddAnimationFrame(idleFrame3);
-        playerIdleFull.AddAnimationFrame(idleFrame4);
 
         playerIdleFull.PopulateFrameMap();
-
-        _world.WorldMap.RegisterTexture("GridTexture", _mapTileTexture);
-        _world.WorldMap.InitializeMap();
 
         _player = new(80, _world);
         PlayerManager.Register(_player);

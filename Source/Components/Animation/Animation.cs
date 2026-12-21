@@ -15,7 +15,6 @@ public class Animation(Texture2D texture, SpriteSheetFrameOrder SpriteSheetFrame
     public SpriteSheetFrameOrder FrameOrder { get; private set; } = SpriteSheetFrameOrder;
     private int Rows { get; set; } = rows;
     private int Columns { get; set; } = columns;
-    public float currentFrameIndex;
 
     private Rectangle FindFrame(int index)
     {

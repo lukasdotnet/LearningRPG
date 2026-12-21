@@ -4,14 +4,12 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using System;
-using System.Collections.Generic;
 
 namespace LearningRPG.Entities.Characters.Player;
 
 public class Player(int maxLevel, IPhysicalParent parent, int startingLevel = 1) : Character(maxLevel, parent, startingLevel), IAnimated
 {
-    public Dictionary<string, Animation> AnimationDictionary { get; } = [];
-    public float AnimationTimer { get; private set; } = 0;
+    public Animator Animator { get; } = new();
     public string Name { get; private set; } = "John";
     public int Mana { get; private set; }
     public int MaxMana => Level * 10;
@@ -42,32 +40,13 @@ public class Player(int maxLevel, IPhysicalParent parent, int startingLevel = 1)
         return true;
     }
 
-    public override void OnDraw(GameTime gameTime, SpriteBatch spriteBatch, Rectangle? visibleTileArea = null)
+    public override void OnDraw(
+        GameTime gameTime,
+        SpriteBatch spriteBatch,
+        Rectangle? visibleTileArea = null)
     {
-        AnimationTimer++;
-
-        Animation idleAnimation = AnimationDictionary["idle"];
-
-        if (AnimationTimer * gameTime.ElapsedGameTime.TotalSeconds >= idleAnimation.AnimationFrames[(int)idleAnimation.currentFrameIndex].DurationInSeconds)
-        {
-            idleAnimation.currentFrameIndex++;
-
-            if (idleAnimation.currentFrameIndex >= idleAnimation.FrameCount) idleAnimation.currentFrameIndex = 0;
-
-            AnimationTimer = 0;
-        }
-
-        spriteBatch.Draw(
-            idleAnimation.SourceTexture,
-            GlobalFrame.Position,
-            sourceRectangle: idleAnimation.FrameMap[(int)idleAnimation.currentFrameIndex],
-            idleAnimation.DrawProperties.Color,
-            idleAnimation.DrawProperties.Rotation,
-            idleAnimation.DrawProperties.Origin,
-            idleAnimation.DrawProperties.Scale,
-            idleAnimation.DrawProperties.Effects,
-            idleAnimation.DrawProperties.LayerDepth
-            );
+        Animator.Play("idle");
+        Animator.Draw(gameTime, spriteBatch, GlobalFrame.Position);
     }
 
     public override void OnUpdate(GameTime gameTime)
@@ -122,6 +101,6 @@ public class Player(int maxLevel, IPhysicalParent parent, int startingLevel = 1)
 
     public void RegisterAnimation(string name, Animation animation)
     {
-        AnimationDictionary.Add(name, animation);
+        Animator.RegisterAnimation(name, animation);
     }
 }

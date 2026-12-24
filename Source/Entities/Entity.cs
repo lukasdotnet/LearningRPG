@@ -12,7 +12,7 @@ public abstract class Entity(Entity? parent = null) : IGameUpdateable, IGameDraw
 {
     public Guid EntityId { get; } = Guid.NewGuid();
     public Entity? Parent { get; } = parent;
-        public void Update(GameTime gameTime)
+    public void Update(GameTime gameTime)
     {
         PreUpdate(gameTime);
         OnUpdate(gameTime);

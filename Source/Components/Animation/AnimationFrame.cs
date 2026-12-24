@@ -1,9 +1,23 @@
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+
 namespace LearningRPG.Components.Animation;
 
-public class AnimationFrame(int index, int height, int width, float duration)
+public class AnimationFrame(
+    float duration,
+    Color color,
+    float rotation,
+    Vector2 origin,
+    float scale,
+    SpriteEffects effects,
+    float layerDepth
+)
 {
-    public int Index { get; private set; } = index;
-    public int Height { get; private set; } = height;
-    public int Width { get; private set; } = width;
     public float DurationInSeconds { get; private set; } = duration;
+    public Color Color = color;
+    public float Rotation = rotation;
+    public Vector2 Origin = origin;
+    public float Scale = scale;
+    public SpriteEffects Effects = effects;
+    public float LayerDepth = layerDepth;
 }

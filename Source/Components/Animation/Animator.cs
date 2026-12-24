@@ -10,10 +10,19 @@ public class Animator
     public double AnimationTimer = 0;
     public int CurrentFrameIndex = 0;
     public Animation CurrentAnimation;
+    public bool CurrentlyLoopingAnimation => CurrentAnimation.IsLooping;
+    public bool isFinished = false;
 
     public void Play(string name)
     {
-        CurrentAnimation = AnimationDictionary[name];
+        Animation animation = AnimationDictionary[name];
+
+        if (CurrentAnimation == animation)
+            return;
+
+        CurrentAnimation = animation;
+        CurrentFrameIndex = 0;
+        AnimationTimer = 0;
     }
 
     public void Update(GameTime gameTime)
@@ -22,34 +31,37 @@ public class Animator
 
         var currentFrame = CurrentAnimation.AnimationFrames[CurrentFrameIndex];
 
-        while (AnimationTimer >= currentFrame.DurationInSeconds)
+        while (AnimationTimer >= currentFrame.DurationInSeconds && !isFinished)
         {
             AnimationTimer -= currentFrame.DurationInSeconds;
 
             CurrentFrameIndex++;
 
-            if (CurrentFrameIndex >= CurrentAnimation.FrameCount)
+            if (CurrentFrameIndex >= CurrentAnimation.AnimationFrames.Count)
+            {
                 CurrentFrameIndex = 0;
+                isFinished = !CurrentlyLoopingAnimation;
+            }
 
             currentFrame = CurrentAnimation.AnimationFrames[CurrentFrameIndex];
         }
-
     }
 
     public void Draw(SpriteBatch spriteBatch, Vector2 position)
     {
-        var drawProperties = CurrentAnimation.DrawProperties;
+        AnimationFrame currentFrame = CurrentAnimation.AnimationFrames[CurrentFrameIndex];
+        Rectangle currentFrameRectangle = CurrentAnimation.FrameMap[CurrentFrameIndex];
 
         spriteBatch.Draw(
             CurrentAnimation.SourceTexture,
             position,
-            sourceRectangle: CurrentAnimation.FrameMap[CurrentFrameIndex],
-            drawProperties.Color,
-            drawProperties.Rotation,
-            drawProperties.Origin,
-            drawProperties.Scale,
-            drawProperties.Effects,
-            drawProperties.LayerDepth
+            sourceRectangle: currentFrameRectangle,
+            currentFrame.Color,
+            currentFrame.Rotation,
+            currentFrame.Origin,
+            currentFrame.Scale,
+            currentFrame.Effects,
+            currentFrame.LayerDepth
         );
     }
 

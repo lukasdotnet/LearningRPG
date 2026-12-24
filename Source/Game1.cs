@@ -49,13 +49,12 @@ public class Game1 : Game
         _world.WorldMap.RegisterTexture("GridTexture", _mapTileTexture);
         _world.WorldMap.InitializeMap();
 
-        AnimationFrame idleFrame0 = new(0, 48, 48, 0.5f);
-        AnimationFrame idleFrame1 = new(1, 48, 48, 0.5f);
-        AnimationFrame idleFrame2 = new(2, 48, 48, 0.5f);
-        AnimationFrame idleFrame3 = new(3, 48, 48, 0.5f);
+        AnimationFrame idleFrame0 = new(0.5f, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
+        AnimationFrame idleFrame1 = new(0.5f, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
+        AnimationFrame idleFrame2 = new(0.5f, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
+        AnimationFrame idleFrame3 = new(0.5f, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
 
-        AnimationDrawProperties drawProperties = new(Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
-        Animation playerIdleFull = new(_playerIdleTexture, SpriteSheetFrameOrder.HorizontalFirst, 4, 1, 4, drawProperties);
+        Animation playerIdleFull = new(_playerIdleTexture, SpriteSheetFrameOrder.HorizontalFirst, 5, 4, true);
 
         playerIdleFull.AddAnimationFrame(idleFrame0);
         playerIdleFull.AddAnimationFrame(idleFrame1);
@@ -104,7 +103,7 @@ public class Game1 : Game
 
         _spriteBatch.Begin(transformMatrix: _camera.Transform);
         _worldManager.Draw(_spriteBatch, visibleTileArea);
-        PlayerManager.Draw(gameTime, _spriteBatch);
+        PlayerManager.Draw(_spriteBatch);
         _spriteBatch.End();
 
         base.Draw(gameTime);

@@ -5,21 +5,20 @@ using System;
 
 namespace LearningRPG.Components.Animation;
 
-public class Animation(Texture2D texture, SpriteSheetFrameOrder SpriteSheetFrameOrder, int frameCount, int rows, int columns, AnimationDrawProperties drawProperties)
+public class Animation(Texture2D texture, SpriteSheetFrameOrder SpriteSheetFrameOrder, int rows, int columns, bool isLooping)
 {
     public List<AnimationFrame> AnimationFrames { get; } = [];
     public List<Rectangle> FrameMap { get; } = [];
+    public List<FrameEvent> FrameEvents { get; } = [];
     public Texture2D SourceTexture { get; set; } = texture;
-    public int FrameCount { get; private set; } = frameCount;
-    public AnimationDrawProperties DrawProperties { get; private set; } = drawProperties;
     public SpriteSheetFrameOrder FrameOrder { get; private set; } = SpriteSheetFrameOrder;
     private int Rows { get; set; } = rows;
     private int Columns { get; set; } = columns;
+    public bool IsLooping { get; } = isLooping;
 
-    private Rectangle FindFrame(int index)
+    private Rectangle FindFrame(int index, int startingRow = 0, int startingColumn = 0)
     {
-        AnimationFrame frame = AnimationFrames[index];
-        Point size = new(frame.Width, frame.Height);
+        Point size = new(SourceTexture.Width / Columns, SourceTexture.Height / Rows);
 
         int column = 0;
         int row = 0;
@@ -27,23 +26,18 @@ public class Animation(Texture2D texture, SpriteSheetFrameOrder SpriteSheetFrame
         switch (FrameOrder)
         {
             case SpriteSheetFrameOrder.VerticalFirst:
-                column = index / Rows;
-                row = index % Rows;
+                column = (index + startingColumn) / Rows;
+                row = (index + startingRow) % Rows;
 
                 break;
             case SpriteSheetFrameOrder.HorizontalFirst:
-                column = index % Columns;
-                row = index / Columns;
+                column = (index + startingColumn) % Columns;
+                row = (index + startingRow) / Columns;
 
                 break;
         }
 
         Point position = new(column * size.X, row * size.Y);
-
-        if (column >= Columns || row >= Rows ||
-            position.X + size.X > SourceTexture.Width ||
-            position.Y + size.Y > SourceTexture.Height)
-            throw new IndexOutOfRangeException("Frame out of texture bounds");
 
         return new Rectangle(position, size);
     }
@@ -52,9 +46,9 @@ public class Animation(Texture2D texture, SpriteSheetFrameOrder SpriteSheetFrame
     {
         if (FrameMap.Count > 0) return;
 
-        foreach (AnimationFrame frame in AnimationFrames)
+        for (int i = 0; i < AnimationFrames.Count; i++)
         {
-            Rectangle frameArea = FindFrame(frame.Index);
+            Rectangle frameArea = FindFrame(i, startingRow: 1);
 
             FrameMap.Add(frameArea);
         }
